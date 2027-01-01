@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KURO — Maison of Single-Hide Leather Goods</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lux: {
+              bg: '#FFFFFF',
+              soft: '#FAF9F6',
+              dark: '#111111',
+              ink: '#111111',
+              muted: '#555555',
+              border: '#E5E5E5',
+              brass: '#B89768'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    :focus-visible {
+      outline: 1px solid #111111;
+      outline-offset: 2px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Navbar transparent-to-white transition */
+    #site-header {
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    #site-header.nav-transparent {
+      background-color: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    #site-header.nav-transparent:hover,
+    #site-header.nav-solid {
+      background-color: #FFFFFF;
+      color: #111111;
+      border-color: #E5E5E5;
+    }
+    #site-header.nav-transparent .nav-badge {
+      background-color: #FFFFFF;
+      color: #111111;
+    }
+    #site-header.nav-transparent:hover .nav-badge,
+    #site-header.nav-solid .nav-badge {
+      background-color: #111111;
+      color: #FFFFFF;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .drawer-panel { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+      .drawer-overlay { transition: opacity 0.35s ease; }
+      .lux-zoom { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+      .group:hover .lux-zoom { transform: scale(1.045); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .drawer-panel, .drawer-overlay, .lux-zoom, #site-header { transition: none !important; }
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border: 1px solid #D4D4D4;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lux-dark selection:text-white">
+
+<!-- Fixed Top Wrapper (Announcement + Louis Vuitton Style Transparent-to-Solid Header) -->
+<div class="fixed top-0 left-0 right-0 z-40">
+  <!-- Slim Top Bar -->
+  <div class="bg-lux-dark text-white text-[10px] py-2 px-4 text-center font-normal tracking-[0.22em] uppercase">
+    Complimentary Shipping Across India Above ₹999 &nbsp;&bull;&nbsp; Complimentary Hot-Stamp Monogramming
+  </div>
+
+  <!-- Main Header -->
+  <header id="site-header" class="nav-transparent border-b">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-3 items-center h-16 sm:h-20">
+        <!-- Left: Menu Drawer Trigger + Search Trigger -->
+        <div class="flex items-center gap-3 sm:gap-6">
+          <button onclick="openMenuDrawer()" class="inline-flex items-center gap-2.5 min-h-[44px] pr-2 hover:opacity-65 transition-opacity" aria-label="Open Maison menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>
+            <span class="hidden sm:inline text-[11px] uppercase tracking-[0.22em] font-medium">Menu</span>
+          </button>
+          <button onclick="toggleSearchDrawer()" class="inline-flex items-center gap-2 min-h-[44px] px-1 hover:opacity-65 transition-opacity" aria-label="Search creations">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+            <span class="hidden md:inline text-[11px] uppercase tracking-[0.22em] font-medium">Search</span>
+          </button>
+        </div>
+
+        <!-- Center: Wide-Tracked Serif Wordmark -->
+        <div class="flex justify-center">
+          <a href="#" class="font-editorial text-2xl sm:text-3xl font-medium tracking-[0.45em] pl-[0.45em] uppercase" aria-label="KURO Home">
+            KURO
+          </a>
+        </div>
+
+        <!-- Right: Concierge + Wishlist + Shopping Bag -->
+        <div class="flex items-center justify-end gap-2 sm:gap-5">
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
+            class="hidden lg:inline-flex items-center text-[11px] uppercase tracking-[0.2em] font-medium hover:opacity-65 transition-opacity min-h-[44px]">
+            Call Us
+          </a>
+          <button onclick="openWishlist()" id="wishlist-trigger" class="relative min-w-[44px] min-h-[44px] flex items-center justify-center hover:opacity-65 transition-opacity" aria-label="Open wishlist">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span id="wishlist-count" class="nav-badge absolute top-2 right-1 w-4 h-4 text-[9px] font-semibold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <button onclick="openCart()" id="cart-trigger" class="relative min-w-[44px] min-h-[44px] flex items-center justify-center hover:opacity-65 transition-opacity" aria-label="Open shopping bag">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span id="cart-count" class="nav-badge absolute top-2 right-1 w-4 h-4 text-[9px] font-semibold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expandable LV-Style Search Panel -->
+    <div id="header-search-bar" class="hidden bg-white text-lux-ink border-t border-lux-border shadow-lg">
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 py-6">
+        <div class="flex items-center gap-4 border-b border-lux-ink pb-3">
+          <svg class="w-4 h-4 text-lux-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+          <input type="search" id="global-search" placeholder="SEARCH FOR 'THE WEEKENDER', 'WALLETS', 'TRAVEL'..."
+            class="w-full h-9 text-xs tracking-[0.14em] uppercase bg-transparent focus:outline-none placeholder:text-lux-muted"
+            aria-label="Search products" oninput="handleSearch(this.value, true)">
+          <button onclick="toggleSearchDrawer()" class="text-[10px] uppercase tracking-[0.22em] text-lux-muted hover:text-lux-ink min-h-[36px] px-2">Close</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 mt-4">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-lux-muted mr-2">Trending:</span>
+          <button onclick="quickSearchTerm('The Weekender')" class="text-[11px] px-3 py-1.5 border border-lux-border hover:border-lux-ink transition-colors">The Weekender</button>
+          <button onclick="quickSearchTerm('Travel')" class="text-[11px] px-3 py-1.5 border border-lux-border hover:border-lux-ink transition-colors">Travel</button>
+          <button onclick="quickSearchTerm('Wallet')" class="text-[11px] px-3 py-1.5 border border-lux-border hover:border-lux-ink transition-colors">Wallets</button>
+          <button onclick="quickSearchTerm('Desk Mat')" class="text-[11px] px-3 py-1.5 border border-lux-border hover:border-lux-ink transition-colors">Desk Mat</button>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="main-content">
+  <!-- 1. Full-Bleed 95vh Cinematic Hero Campaign -->
+  <section class="relative w-full h-[95vh] min-h-[640px] max-h-[1080px] overflow-hidden bg-lux-dark">
+    <img
+      src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1800&q=85"
+      alt="KURO Autumn Winter Single-Hide Leather Campaign"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+      onerror="this.onerror=null;this.src='https://placehold.co/1800x1100/141414/E5E5E5?text=KURO+AUTUMN+WINTER+CAMPAIGN';"
+    >
+    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/80"></div>
+
+    <div class="relative z-10 h-full max-w-4xl mx-auto px-6 pb-16 sm:pb-24 flex flex-col items-center justify-end text-center text-white">
+      <p class="text-[10px] sm:text-xs uppercase tracking-[0.36em] text-white/85 mb-4">
+        Autumn / Winter Campaign
+      </p>
+      <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal tracking-tight leading-[1.04] mb-4">
+        One Hide. Zero Offcuts.
+      </h1>
+      <p class="text-sm sm:text-base font-light text-white/85 max-w-xl leading-relaxed mb-9">
+        Architectural travel bags and everyday objects cut from a single piece of vegetable-tanned full-grain leather.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
+        <a href="#catalog"
+          class="inline-flex items-center justify-center h-12 px-9 bg-white text-lux-dark text-[11px] font-medium uppercase tracking-[0.24em] hover:bg-transparent hover:text-white border border-white transition-colors min-h-[44px]">
+          Discover the Collection
+        </a>
+        <a href="#creations"
+          class="inline-flex items-center justify-center h-12 px-4 text-white text-[11px] font-medium uppercase tracking-[0.24em] border-b border-white hover:opacity-75 transition-opacity min-h-[44px]">
+          Explore Creations
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. "Explore a Selection of the Maison's Creations" (8-Tile LV Visual Category Grid) -->
+  <section id="creations" class="bg-white py-20 sm:py-28">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <p class="text-[10px] uppercase tracking-[0.32em] text-lux-muted mb-3">Maison KURO</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-normal text-lux-ink tracking-tight">
+          Explore a Selection of the Maison’s Creations
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12">
+        <!-- Tile 1 -->
+        <button onclick="filterByNav('travel')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Travel and Weekenders" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Travel';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Travel &amp; Weekenders</span>
+        </button>
+
+        <!-- Tile 2 -->
+        <button onclick="filterByNav('bags')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80" alt="Everyday Totes" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Totes';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Everyday Totes</span>
+        </button>
+
+        <!-- Tile 3 -->
+        <button onclick="filterByNav('bags')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800&q=80" alt="Crossbody and Slings" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Slings';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Crossbody &amp; Slings</span>
+        </button>
+
+        <!-- Tile 4 -->
+        <button onclick="filterByNav('small-goods')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80" alt="Small Leather Goods" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Small+Goods';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Small Leather Goods</span>
+        </button>
+
+        <!-- Tile 5 -->
+        <button onclick="filterByNav('desk-tech')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80" alt="Laptop and Briefcases" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Briefcases';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Laptop &amp; Briefcases</span>
+        </button>
+
+        <!-- Tile 6 -->
+        <button onclick="filterByNav('desk-tech')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Desk and Workspace" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Desk';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Desk &amp; Workspace</span>
+        </button>
+
+        <!-- Tile 7 -->
+        <button onclick="filterByNav('small-goods')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80" alt="Belts and Hardware" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Hardware';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Belts &amp; Hardware</span>
+        </button>
+
+        <!-- Tile 8 -->
+        <button onclick="filterByNav('all')" class="group text-center flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-lux-soft mb-3.5">
+            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80" alt="Gifts and Personalisation" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/F2F0EC/333333?text=Gifting';">
+          </div>
+          <span class="text-xs sm:text-sm font-normal text-lux-ink tracking-wide group-hover:underline underline-offset-4">Gifts &amp; Personalisation</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Campaign Chapter 1: "The Heritage Travel Edit" (LV Banner + 4-Product Row) -->
+  <section class="bg-lux-soft border-t border-lux-border">
+    <!-- Full-Bleed Campaign Banner -->
+    <div class="relative w-full h-[58vh] min-h-[420px] max-h-[680px] overflow-hidden bg-lux-dark">
+      <img
+        src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1800&q=85"
+        alt="The Heritage Travel Edit Campaign"
+        class="w-full h-full object-cover object-center"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='https://placehold.co/1800x800/1A1A1A/FFFFFF?text=THE+HERITAGE+TRAVEL+EDIT';"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-end text-center text-white px-6 pb-12 sm:pb-16">
+        <p class="text-[10px] uppercase tracking-[0.34em] text-white/80 mb-3">Chapter I &mdash; Art of Travel</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight mb-5">
+          The Heritage Travel Edit
+        </h2>
+        <button onclick="filterByNav('travel')"
+          class="h-11 px-8 border border-white text-white text-[11px] uppercase tracking-[0.24em] hover:bg-white hover:text-lux-dark transition-colors min-h-[44px]">
+          Explore Travel
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-Column Curated Travel Row -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div id="chapter-travel-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-7">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Campaign Chapter 2: "The Monochrome Commute" (LV Banner + 4-Product Row) -->
+  <section class="bg-white border-t border-lux-border">
+    <!-- Full-Bleed Campaign Banner -->
+    <div class="relative w-full h-[58vh] min-h-[420px] max-h-[680px] overflow-hidden bg-lux-dark">
+      <img
+        src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1800&q=85"
+        alt="The Monochrome Commute Campaign"
+        class="w-full h-full object-cover object-center"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='https://placehold.co/1800x800/181818/FFFFFF?text=THE+MONOCHROME+COMMUTE';"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-end text-center text-white px-6 pb-12 sm:pb-16">
+        <p class="text-[10px] uppercase tracking-[0.34em] text-white/80 mb-3">Chapter II &mdash; Urban Utility</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight mb-5">
+          The Monochrome Commute
+        </h2>
+        <button onclick="filterByNav('desk-tech')"
+          class="h-11 px-8 border border-white text-white text-[11px] uppercase tracking-[0.24em] hover:bg-white hover:text-lux-dark transition-colors min-h-[44px]">
+          Explore Work &amp; Tech
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-Column Curated Commute Row -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-20">
+      <div id="chapter-commute-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-7">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Full Interactive Catalog (20 Curated Products) -->
+  <section id="catalog" class="bg-lux-soft border-t border-lux-border py-20 sm:py-28">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <!-- Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.32em] text-lux-muted mb-2">Complete Archive</p>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-lux-ink tracking-tight">The Collection</h2>
+        </div>
+        <p id="catalog-count" class="text-xs uppercase tracking-[0.2em] text-lux-muted">Showing 20 Creations</p>
+      </div>
+
+      <!-- Filter Tabs + Search + Sort Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-y border-lux-border py-4 mb-12">
+        <div class="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar" role="tablist" aria-label="Product categories">
+          <button role="tab" aria-selected="true" onclick="filterCategory('all')" data-cat="all"
+            class="cat-tab whitespace-nowrap text-[11px] uppercase tracking-[0.2em] font-medium text-lux-ink border-b border-lux-ink pb-1 min-h-[44px] flex items-center">
+            All (20)
+          </button>
+          <button role="tab" aria-selected="false" onclick="filterCategory('bags')" data-cat="bags"
+            class="cat-tab whitespace-nowrap text-[11px] uppercase tracking-[0.2em] font-medium text-lux-muted hover:text-lux-ink border-b border-transparent pb-1 min-h-[44px] flex items-center">
+            Bags &amp; Totes (5)
+          </button>
+          <button role="tab" aria-selected="false" onclick="filterCategory('travel')" data-cat="travel"
+            class="cat-tab whitespace-nowrap text-[11px] uppercase tracking-[0.2em] font-medium text-lux-muted hover:text-lux-ink border-b border-transparent pb-1 min-h-[44px] flex items-center">
+            Travel (5)
+          </button>
+          <button role="tab" aria-selected="false" onclick="filterCategory('small-goods')" data-cat="small-goods"
+            class="cat-tab whitespace-nowrap text-[11px] uppercase tracking-[0.2em] font-medium text-lux-muted hover:text-lux-ink border-b border-transparent pb-1 min-h-[44px] flex items-center">
+            Small Goods (5)
+          </button>
+          <button role="tab" aria-selected="false" onclick="filterCategory('desk-tech')" data-cat="desk-tech"
+            class="cat-tab whitespace-nowrap text-[11px] uppercase tracking-[0.2em] font-medium text-lux-muted hover:text-lux-ink border-b border-transparent pb-1 min-h-[44px] flex items-center">
+            Desk &amp; Tech (5)
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input type="search" id="catalog-search" placeholder="Filter by keyword..."
+            class="h-10 px-3 text-xs bg-white border border-lux-border focus:border-lux-dark focus:outline-none sm:w-52"
+            aria-label="Filter catalog" oninput="handleSearch(this.value)">
+          <div class="flex items-center gap-2.5">
+            <label for="sort-select" class="text-[10px] uppercase tracking-[0.2em] text-lux-muted shrink-0">Sort</label>
+            <select id="sort-select" onchange="handleSort(this.value)"
+              class="h-10 px-3 text-xs border border-lux-border bg-white text-lux-ink min-h-[44px] cursor-pointer focus:border-lux-dark focus:outline-none">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20-Product Responsive Grid -->
+      <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 sm:gap-x-7 sm:gap-y-16">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden py-24 text-center">
+        <p class="font-editorial text-2xl text-lux-ink mb-2">No creations match your selection</p>
+        <p class="text-xs text-lux-muted mb-6">Try another keyword or explore the complete archive.</p>
+        <button onclick="resetFilters()" class="text-[11px] uppercase tracking-[0.22em] border-b border-lux-ink pb-1 min-h-[44px]">
+          View All 20 Creations
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Flagship Spotlight ("The Weekender — No. 01") -->
+  <section class="w-full bg-white border-t border-lux-border">
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-7 aspect-[4/5] lg:aspect-auto lg:min-h-[760px] overflow-hidden bg-lux-dark">
+        <img
+          src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1300&q=85"
+          alt="The Weekender No. 01 full-grain cowhide travel bag"
+          class="w-full h-full object-cover"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/1000x1200/1E1E1E/FFFFFF?text=THE+WEEKENDER+NO+01';"
+        >
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-16 lg:py-24">
+        <p class="text-[10px] uppercase tracking-[0.34em] text-lux-muted mb-4">Flagship Piece &mdash; No. 01</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-lux-ink mb-6">
+          The Weekender
+        </h2>
+        <p class="text-sm text-lux-muted leading-relaxed mb-10 max-w-md">
+          Cut from a single 22 sq ft panel of 2mm vegetable-tanned cowhide. Solid unlacquered brass hardware machined in Moradabad. Built for 4 days of travel and a 15-inch laptop.
+        </p>
+
+        <dl class="grid grid-cols-2 gap-y-5 gap-x-8 text-xs border-t border-lux-border pt-8 mb-10">
+          <div><dt class="text-[10px] uppercase tracking-[0.18em] text-lux-muted">Dimensions</dt><dd class="mt-1.5 font-medium text-lux-ink">50 x 30 x 25 cm</dd></div>
+          <div><dt class="text-[10px] uppercase tracking-[0.18em] text-lux-muted">Weight</dt><dd class="mt-1.5 font-medium text-lux-ink">1.4 kg</dd></div>
+          <div><dt class="text-[10px] uppercase tracking-[0.18em] text-lux-muted">Material</dt><dd class="mt-1.5 font-medium text-lux-ink">2mm Veg-Tan Cowhide</dd></div>
+          <div><dt class="text-[10px] uppercase tracking-[0.18em] text-lux-muted">Hardware</dt><dd class="mt-1.5 font-medium text-lux-ink">Moradabad Solid Brass</dd></div>
+          <div><dt class="text-[10px] uppercase tracking-[0.18em] text-lux-muted">Volume</dt><dd class="mt-1.5 font-medium text-lux-ink">37 Liters</dd></div>
+          <div><dt class="text-[10px] uppercase tracking-[0.18em] text-lux-muted">Monogram</dt><dd class="mt-1.5 font-medium text-lux-ink">Complimentary 3-Letter</dd></div>
+        </dl>
+
+        <div class="flex items-baseline gap-4 mb-8">
+          <span class="font-editorial text-3xl text-lux-ink">₹12,500</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-lux-muted">Inclusive of all taxes</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="buyNow(1)"
+            class="flex-1 h-12 px-8 bg-lux-dark text-white text-[11px] font-medium uppercase tracking-[0.24em] hover:bg-neutral-800 transition-colors min-h-[48px]">
+            Buy Now
+          </button>
+          <button onclick="openQuickView(1)"
+            class="flex-1 h-12 px-8 border border-lux-dark text-lux-dark text-[11px] font-medium uppercase tracking-[0.24em] hover:bg-lux-soft transition-colors min-h-[48px]">
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. "The Maison KURO" (3-Column Editorial Heritage Section — LV Style) -->
+  <section id="maison" class="bg-lux-soft border-t border-lux-border py-20 sm:py-28">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-[10px] uppercase tracking-[0.34em] text-lux-muted mb-3">Savoir-Faire</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-lux-ink">The Maison KURO</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="group">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-lux-dark mb-5">
+            <img src="https://images.unsplash.com/photo-1473188588951-666fce8e7c68?auto=format&fit=crop&w=900&q=80" alt="Dharavi Atelier Est. 2021" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x600/222222/FFFFFF?text=Dharavi+Atelier';">
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-lux-muted mb-2">Mumbai, India</p>
+          <h3 class="font-editorial text-2xl text-lux-ink mb-2">Dharavi Atelier (Est. 2021)</h3>
+          <p class="text-xs sm:text-sm text-lux-muted leading-relaxed">
+            Every KURO piece is hand-cut, skived, and saddle-stitched in small numbered batches by third-generation leather artisans in Mumbai.
+          </p>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-lux-dark mb-5">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="Single-Hide Savoir-Faire" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x600/222222/FFFFFF?text=Single-Hide+Craft';">
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-lux-muted mb-2">Zero-Waste Patterning</p>
+          <h3 class="font-editorial text-2xl text-lux-ink mb-2">Single-Hide Savoir-Faire</h3>
+          <p class="text-xs sm:text-sm text-lux-muted leading-relaxed">
+            We engineer origami-inspired patterns that eliminate unnecessary seams, leaving zero usable offcuts behind from every full-grain hide.
+          </p>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-lux-dark mb-5">
+            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=80" alt="Raw Brass and Patina" class="lux-zoom w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x600/222222/FFFFFF?text=Raw+Brass+Patina';">
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-lux-muted mb-2">Living Materials</p>
+          <h3 class="font-editorial text-2xl text-lux-ink mb-2">Raw Brass &amp; Patina</h3>
+          <p class="text-xs sm:text-sm text-lux-muted leading-relaxed">
+            Unlacquered Moradabad brass buckles and vegetable-tanned hides deepen in tone with every monsoon, commute, and journey.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. "KURO Services" (3-Column Luxury Services Strip — LV Style) -->
+  <section id="services" class="bg-white border-t border-lux-border py-20 sm:py-28">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-[10px] uppercase tracking-[0.34em] text-lux-muted mb-3">Client Privileges</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-lux-ink">KURO Services</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="group border border-lux-border p-8 sm:p-10 hover:border-lux-dark transition-colors">
+          <p class="text-[10px] uppercase tracking-[0.28em] text-lux-muted mb-4">01 &mdash; Presentation</p>
+          <h3 class="font-editorial text-2xl text-lux-ink mb-3">Art of Gifting</h3>
+          <p class="text-xs sm:text-sm text-lux-muted leading-relaxed mb-6">
+            Every order arrives wrapped in an unbleached organic cotton dust bag, sealed with hand-stamped black wax and a handwritten card.
+          </p>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-lux-ink border-b border-lux-ink pb-0.5">Complimentary</span>
+        </div>
+
+        <div class="group border border-lux-border p-8 sm:p-10 hover:border-lux-dark transition-colors">
+          <p class="text-[10px] uppercase tracking-[0.28em] text-lux-muted mb-4">02 &mdash; Bespoke</p>
+          <h3 class="font-editorial text-2xl text-lux-ink mb-3">Hot-Stamp Personalisation</h3>
+          <p class="text-xs sm:text-sm text-lux-muted leading-relaxed mb-6">
+            Personalise any bag or small leather good with up to three initials debossed using heated solid brass dies in our Mumbai atelier.
+          </p>
+          <button onclick="openQuickView(1)" class="text-[10px] uppercase tracking-[0.22em] text-lux-ink border-b border-lux-ink pb-0.5">Try Monogram Preview</button>
+        </div>
+
+        <div class="group border border-lux-border p-8 sm:p-10 hover:border-lux-dark transition-colors">
+          <p class="text-[10px] uppercase tracking-[0.28em] text-lux-muted mb-4">03 &mdash; Longevity</p>
+          <h3 class="font-editorial text-2xl text-lux-ink mb-3">Lifetime Care &amp; Repair</h3>
+          <p class="text-xs sm:text-sm text-lux-muted leading-relaxed mb-6">
+            Complimentary stitch reinforcement, brass hardware replacement, and annual beeswax conditioning for the lifetime of your piece.
+          </p>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="text-[10px] uppercase tracking-[0.22em] text-lux-ink border-b border-lux-ink pb-0.5">Contact Atelier</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Verified Buyer Notes -->
+  <section class="bg-lux-soft border-t border-lux-border py-20 sm:py-24">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="mb-12">
+        <p class="text-[10px] uppercase tracking-[0.32em] text-lux-muted mb-2">Verified Clientele</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-normal text-lux-ink">Notes from Buyers</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <article class="md:col-span-5 border-t border-lux-border pt-6">
+          <div class="text-xs tracking-widest text-lux-ink mb-4" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="font-editorial text-xl sm:text-2xl text-lux-ink leading-snug mb-5">
+            “I have used the Commuter Tote daily for 4 months on the Mumbai local. The leather has darkened exactly where my hands grip it. It holds my 14-inch laptop, lunch box, and water bottle without losing shape.”
+          </p>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-lux-muted">Rohan M. &mdash; Commuter Tote</p>
+        </article>
+
+        <article class="md:col-span-3 border-t border-lux-border pt-6">
+          <div class="text-xs tracking-widest text-lux-ink mb-4" aria-label="4 out of 5 stars">★★★★<span class="text-lux-border">★</span></div>
+          <p class="text-sm text-lux-ink leading-relaxed mb-5">
+            Substantial leather and clean stitching. The zipper was firm for the first week before breaking in smoothly. Natural vegetable-tanned scent fades into a rich leather aroma.
+          </p>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-lux-muted">Priya S. &mdash; Document Sleeve</p>
+        </article>
+
+        <article class="md:col-span-4 border-t border-lux-border pt-6">
+          <div class="text-xs tracking-widest text-lux-ink mb-4" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="text-sm text-lux-ink leading-relaxed mb-5">
+            Bought the Key Organizer with hot-stamped initials as a gift. The solid brass screw post feels heirloom-grade, and the organic cotton dust bag presentation was understated and refined.
+          </p>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-lux-muted">Arjun K. &mdash; Key Organizer</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. Luxury Dark Footer (#111111) -->
+<footer class="bg-lux-dark text-white">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/15">
+      <!-- Help -->
+      <div class="lg:col-span-3">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-5">Help</p>
+        <ul class="space-y-3 text-xs text-neutral-300">
+          <li><a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp Concierge (+91 98765 43210)</a></li>
+          <li><a href="mailto:concierge@kuro.in" class="hover:text-white transition-colors">concierge@kuro.in</a></li>
+          <li><a href="#catalog" class="hover:text-white transition-colors">Pan-India Shipping &amp; Delivery</a></li>
+          <li><a href="#catalog" class="hover:text-white transition-colors">14-Day Returns &amp; Exchanges</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="lg:col-span-3">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-5">Services</p>
+        <ul class="space-y-3 text-xs text-neutral-300">
+          <li><a href="#services" class="hover:text-white transition-colors">Art of Gifting</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Hot-Stamp Personalisation</a></li>
+          <li><a href="#services" class="hover:text-white transition-colors">Lifetime Care &amp; Repair</a></li>
+          <li><a href="#maison" class="hover:text-white transition-colors">Leather Conditioning Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- About the Maison -->
+      <div class="lg:col-span-2">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-5">About the Maison</p>
+        <ul class="space-y-3 text-xs text-neutral-300">
+          <li><a href="#maison" class="hover:text-white transition-colors">Dharavi Atelier</a></li>
+          <li><a href="#maison" class="hover:text-white transition-colors">Single-Hide Craft</a></li>
+          <li><a href="#creations" class="hover:text-white transition-colors">Creations</a></li>
+          <li><a href="#catalog" class="hover:text-white transition-colors">Archive</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect + Newsletter -->
+      <div class="lg:col-span-4">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-5">Connect &mdash; Private Dispatch</p>
+        <p class="text-xs text-neutral-400 leading-relaxed mb-6">
+          Sign up for private access to numbered single-hide editions and Mumbai atelier invitations.
+        </p>
+        <form onsubmit="handleNewsletter(event)" class="flex items-end gap-4 border-b border-white/30 pb-2 focus-within:border-white transition-colors">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" required placeholder="ENTER YOUR EMAIL"
+            class="flex-1 bg-transparent text-xs tracking-[0.14em] text-white placeholder:text-neutral-500 focus:outline-none py-2">
+          <button type="submit" class="text-[10px] uppercase tracking-[0.25em] text-white hover:opacity-70 py-2 min-h-[38px] shrink-0">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Legal / Indian Compliance & Wordmark -->
+    <div class="pt-10 flex flex-col items-center text-center">
+      <p class="font-editorial text-4xl sm:text-6xl lg:text-7xl tracking-[0.55em] pl-[0.55em] text-white/15 uppercase select-none mb-8">
+        KURO
+      </p>
+      <p class="text-[11px] text-neutral-400 mb-2">
+        KURO Leatherworks Pvt. Ltd. &bull; Unit 14, Artisan Guild, Dharavi, Mumbai, Maharashtra 400017, India
+      </p>
+      <p class="text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+        &copy; 2027 KURO Maison. All rights reserved. Prices inclusive of GST.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bottom-Right Minimal Dark Toast -->
+<div id="toast" role="status" aria-live="polite"
+  class="fixed bottom-6 right-6 z-[80] bg-lux-dark text-white text-[11px] uppercase tracking-[0.16em] px-5 py-3.5 shadow-2xl border border-white/15 opacity-0 pointer-events-none transition-opacity duration-200 max-w-xs">
+</div>
+
+<!-- Maison Left Navigation Drawer (LV Style) -->
+<div id="menu-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+  <div class="drawer-overlay absolute inset-0 bg-black/50 opacity-0" onclick="closeMenuDrawer()"></div>
+  <div class="drawer-panel absolute left-0 top-0 bottom-0 w-full max-w-sm bg-white shadow-2xl -translate-x-full flex flex-col" role="dialog" aria-modal="true" aria-label="Maison Navigation">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-lux-border">
+      <span class="font-editorial text-xl tracking-[0.35em] uppercase">KURO</span>
+      <button onclick="closeMenuDrawer()" id="menu-close-btn" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-lux-muted hover:text-lux-ink" aria-label="Close menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-6 py-8 space-y-6">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.28em] text-lux-muted mb-4">Collections</p>
+        <ul class="space-y-3 font-editorial text-2xl text-lux-ink">
+          <li><button onclick="filterByNav('all'); closeMenuDrawer();" class="hover:opacity-60 transition-opacity">All Creations (20)</button></li>
+          <li><button onclick="filterByNav('bags'); closeMenuDrawer();" class="hover:opacity-60 transition-opacity">Bags &amp; Totes</button></li>
+          <li><button onclick="filterByNav('travel'); closeMenuDrawer();" class="hover:opacity-60 transition-opacity">Travel &amp; Weekenders</button></li>
+          <li><button onclick="filterByNav('small-goods'); closeMenuDrawer();" class="hover:opacity-60 transition-opacity">Small Leather Goods</button></li>
+          <li><button onclick="filterByNav('desk-tech'); closeMenuDrawer();" class="hover:opacity-60 transition-opacity">Desk &amp; Tech</button></li>
+        </ul>
+      </div>
+      <div class="border-t border-lux-border pt-6">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-lux-muted mb-4">The Maison</p>
+        <ul class="space-y-3 text-xs uppercase tracking-[0.2em] text-lux-ink">
+          <li><a href="#maison" onclick="closeMenuDrawer()" class="block py-1 hover:opacity-60">Dharavi Atelier</a></li>
+          <li><a href="#services" onclick="closeMenuDrawer()" class="block py-1 hover:opacity-60">Hot-Stamp Monogramming</a></li>
+          <li><a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="block py-1 hover:opacity-60">WhatsApp Concierge</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick View Drawer (With Live Brass Monogramming Preview) -->
+<div id="quickview-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+  <div class="drawer-overlay absolute inset-0 bg-black/50 opacity-0" onclick="closeQuickView()"></div>
+  <div class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl translate-x-full flex flex-col" role="dialog" aria-modal="true" aria-label="Product quick view">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-lux-border shrink-0">
+      <h2 class="text-[11px] uppercase tracking-[0.25em] font-medium">Quick View</h2>
+      <button onclick="closeQuickView()" id="qv-close-btn" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-lux-muted hover:text-lux-ink" aria-label="Close quick view">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="quickview-content" class="flex-1 overflow-y-auto p-6">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Wishlist Drawer -->
+<div id="wishlist-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+  <div class="drawer-overlay absolute inset-0 bg-black/50 opacity-0" onclick="closeWishlist()"></div>
+  <div class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl translate-x-full flex flex-col" role="dialog" aria-modal="true" aria-label="Saved wishlist">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-lux-border shrink-0">
+      <h2 class="text-[11px] uppercase tracking-[0.25em] font-medium">Wishlist</h2>
+      <button onclick="closeWishlist()" id="wishlist-close-btn" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-lux-muted hover:text-lux-ink" aria-label="Close wishlist">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="wishlist-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Shopping Bag Drawer -->
+<div id="cart-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+  <div class="drawer-overlay absolute inset-0 bg-black/50 opacity-0" onclick="closeCart()"></div>
+  <div class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl translate-x-full flex flex-col" role="dialog" aria-modal="true" aria-label="Shopping bag">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-lux-border shrink-0">
+      <h2 class="text-[11px] uppercase tracking-[0.25em] font-medium">Shopping Bag</h2>
+      <button onclick="closeCart()" id="cart-close-btn" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-lux-muted hover:text-lux-ink" aria-label="Close shopping bag">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-6 py-3.5 border-b border-lux-border bg-lux-soft shrink-0">
+      <p id="shipping-msg" class="text-[11px] tracking-wide text-lux-muted mb-2"></p>
+      <div class="w-full h-[2px] bg-lux-border overflow-hidden">
+        <div id="shipping-bar" class="h-full bg-lux-dark transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div id="cart-footer" class="border-t border-lux-border p-6 shrink-0 hidden bg-lux-soft">
+      <div class="flex justify-between items-baseline mb-5">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-lux-muted">Subtotal</span>
+        <span id="cart-subtotal" class="font-editorial text-2xl text-lux-ink"></span>
+      </div>
+      <button onclick="openCheckout()" class="w-full h-12 bg-lux-dark text-white text-[11px] uppercase tracking-[0.25em] font-medium hover:bg-neutral-800 transition-colors min-h-[48px]">
+        Proceed to Checkout
+      </button>
+      <p class="text-[10px] uppercase tracking-[0.15em] text-lux-muted text-center mt-3">Inclusive of GST &bull; Complimentary gift wrap</p>
+    </div>
+  </div>
+</div>
+
+<!-- Demo Checkout Modal -->
+<div id="checkout-overlay" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
+  <div class="drawer-overlay absolute inset-0 bg-black/65 opacity-0" onclick="closeCheckout()"></div>
+  <div class="drawer-panel absolute inset-4 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-full sm:max-w-lg bg-white shadow-2xl scale-95 opacity-0 flex flex-col max-h-[calc(100vh-2rem)]" role="dialog" aria-modal="true" aria-label="Demo checkout">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-lux-border shrink-0">
+      <div>
+        <h2 class="text-[11px] uppercase tracking-[0.25em] font-medium">Checkout</h2>
+        <p class="text-[10px] text-lux-muted uppercase tracking-[0.18em] mt-0.5">Demo Mode &mdash; No Real Payment</p>
+      </div>
+      <button onclick="closeCheckout()" id="checkout-close-btn" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-lux-muted hover:text-lux-ink" aria-label="Close checkout">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
+      <div>
+        <label for="co-name" class="block text-[10px] uppercase tracking-[0.2em] text-lux-muted mb-2">Full Name</label>
+        <input type="text" id="co-name" required minlength="2" class="w-full h-11 px-3 text-sm border border-lux-border bg-transparent focus:border-lux-dark focus:outline-none" placeholder="Anjali Sharma">
+      </div>
+      <div>
+        <label for="co-mobile" class="block text-[10px] uppercase tracking-[0.2em] text-lux-muted mb-2">10-Digit Mobile Number</label>
+        <input type="tel" id="co-mobile" required pattern="[0-9]{10}" maxlength="10" class="w-full h-11 px-3 text-sm border border-lux-border bg-transparent focus:border-lux-dark focus:outline-none" placeholder="9876543210">
+      </div>
+      <div>
+        <label for="co-pin" class="block text-[10px] uppercase tracking-[0.2em] text-lux-muted mb-2">6-Digit PIN Code</label>
+        <input type="text" id="co-pin" required pattern="[0-9]{6}" maxlength="6" class="w-full h-11 px-3 text-sm border border-lux-border bg-transparent focus:border-lux-dark focus:outline-none" placeholder="400001">
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-[0.2em] text-lux-muted mb-3">Payment Method</label>
+        <div class="grid grid-cols-3 gap-2.5">
+          <label class="flex items-center justify-center gap-2 p-3 border border-lux-border cursor-pointer has-[:checked]:border-lux-dark has-[:checked]:bg-lux-soft min-h-[44px]">
+            <input type="radio" name="payment" value="upi" required class="accent-lux-dark">
+            <span class="text-[11px] uppercase tracking-[0.12em] font-medium">UPI</span>
+          </label>
+          <label class="flex items-center justify-center gap-2 p-3 border border-lux-border cursor-pointer has-[:checked]:border-lux-dark has-[:checked]:bg-lux-soft min-h-[44px]">
+            <input type="radio" name="payment" value="card" required class="accent-lux-dark">
+            <span class="text-[11px] uppercase tracking-[0.12em] font-medium">Card</span>
+          </label>
+          <label class="flex items-center justify-center gap-2 p-3 border border-lux-border cursor-pointer has-[:checked]:border-lux-dark has-[:checked]:bg-lux-soft min-h-[44px]">
+            <input type="radio" name="payment" value="cod" required class="accent-lux-dark">
+            <span class="text-[11px] uppercase tracking-[0.12em] font-medium">COD</span>
+          </label>
+        </div>
+      </div>
+      <div class="pt-5 border-t border-lux-border">
+        <div class="flex justify-between items-baseline mb-5">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-lux-muted">Total</span>
+          <span id="checkout-total" class="font-editorial text-2xl text-lux-ink"></span>
+        </div>
+        <button type="submit" class="w-full h-12 bg-lux-dark text-white text-[11px] uppercase tracking-[0.25em] font-medium hover:bg-neutral-800 transition-colors min-h-[48px]">
+          Place Demo Order
+        </button>
+      </div>
+    </form>
+
+    <div id="checkout-success" class="hidden flex-1 p-10 flex flex-col items-center justify-center text-center">
+      <p class="text-[10px] uppercase tracking-[0.3em] text-lux-muted mb-3">Maison Confirmation</p>
+      <h3 class="font-editorial text-3xl text-lux-ink mb-3">Order Placed</h3>
+      <p class="text-xs text-lux-muted leading-relaxed max-w-xs mb-8">
+        This was a demo checkout. No payment was processed and no real order was created.
+      </p>
+      <button onclick="closeCheckout(); clearCart();" class="h-11 px-8 bg-lux-dark text-white text-[11px] uppercase tracking-[0.22em] hover:bg-neutral-800 min-h-[44px]">
+        Return to Maison
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- Currency Formatter (INR) ---
+const formatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+// --- 20 Curated Leather Goods Products across 4 Categories ---
+const products = [
+  // TRAVEL (5)
+  {
+    id: 1, name: 'The Weekender', category: 'travel', price: 12500, featured: true, tag: 'ICON',
+    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
+    description: '37L single-hide overnight bag. Solid Moradabad brass hardware.',
+    variants: [
+      { id: 'w-tan', label: 'Saddle Tan', stock: 3, color: '#B68A5A' },
+      { id: 'w-black', label: 'Obsidian', stock: 0, color: '#141414' }
+    ],
+    specs: { weight: '1.4 kg', dimensions: '50 x 30 x 25 cm', material: '2mm Veg-Tan Cowhide' }
+  },
+  {
+    id: 11, name: 'Cabin Duffle 45L', category: 'travel', price: 14800, featured: true, tag: 'LIMITED',
+    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
+    description: 'Overhead-cabin compliant 45L holdall with reinforced brass studs.',
+    variants: [
+      { id: 'cd-espresso', label: 'Espresso', stock: 4, color: '#3B281E' },
+      { id: 'cd-black', label: 'Obsidian', stock: 2, color: '#141414' }
+    ],
+    specs: { weight: '1.7 kg', dimensions: '54 x 32 x 26 cm', material: 'Full-Grain Cowhide' }
+  },
+  {
+    id: 12, name: 'Garment Carrier', category: 'travel', price: 11200, featured: true, tag: 'NEW',
+    image: 'https://images.unsplash.com/photo-1473188588951-666fce8e7c68?auto=format&fit=crop&w=900&q=85',
+    description: 'Tri-fold tailored suit carrier with internal brass hanger hook.',
+    variants: [
+      { id: 'gc-black', label: 'Obsidian', stock: 5, color: '#141414' },
+      { id: 'gc-cognac', label: 'Cognac', stock: 3, color: '#8F532E' }
+    ],
+    specs: { weight: '1.3 kg', dimensions: '56 x 40 x 10 cm', material: 'Supple Pull-Up Hide' }
+  },
+  {
+    id: 13, name: 'Leather Dopp Kit', category: 'travel', price: 3400, featured: false, tag: '',
+    image: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=85',
+    description: 'Water-resistant waxed cotton lining. Wide YKK Excella brass zip.',
+    variants: [
+      { id: 'dk-tan', label: 'Saddle Tan', stock: 9, color: '#B68A5A' },
+      { id: 'dk-black', label: 'Obsidian', stock: 11, color: '#141414' }
+    ],
+    specs: { weight: '260 g', dimensions: '24 x 13 x 11 cm', material: 'Full-Grain Cowhide' }
+  },
+  {
+    id: 14, name: 'Luggage Tag Set', category: 'travel', price: 1100, featured: false, tag: '',
+    image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85',
+    description: 'Pair of privacy-flap leather luggage tags with solid brass buckles.',
+    variants: [
+      { id: 'lt-natural', label: 'Natural', stock: 22, color: '#E2CEAE' },
+      { id: 'lt-black', label: 'Obsidian', stock: 18, color: '#141414' }
+    ],
+    specs: { weight: '65 g', dimensions: '11 x 6.5 cm', material: 'Veg-Tan Leather' }
+  },
+
+  // BAGS & TOTES (5)
+  {
+    id: 2, name: 'Commuter Tote', category: 'bags', price: 4800, featured: true, tag: 'ICON',
+    image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
+    description: 'Unlined architectural tote. Fits a 14-inch laptop and daily essentials.',
+    variants: [
+      { id: 'ct-natural', label: 'Natural', stock: 8, color: '#E6D5B8' },
+      { id: 'ct-dark', label: 'Dark Brown', stock: 5, color: '#4A3728' }
+    ],
+    specs: { weight: '0.6 kg', dimensions: '40 x 35 x 12 cm', material: 'Veg-Tan Leather' }
+  },
+  {
+    id: 15, name: 'Architect Briefcase', category: 'bags', price: 9400, featured: true, tag: 'NEW',
+    image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
+    description: 'Structured gusset briefcase with detachable shoulder strap.',
+    variants: [
+      { id: 'ab-black', label: 'Obsidian', stock: 6, color: '#141414' },
+      { id: 'ab-espresso', label: 'Espresso', stock: 4, color: '#3B281E' }
+    ],
+    specs: { weight: '1.1 kg', dimensions: '41 x 30 x 10 cm', material: 'Bridle Cowhide' }
+  },
+  {
+    id: 7, name: 'Sling Bag', category: 'bags', price: 2800, featured: false, tag: '',
+    image: 'https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=900&q=85',
+    description: '3L sculpted crossbody carry with quick-release brass clasp.',
+    variants: [
+      { id: 'sb-olive', label: 'Olive', stock: 4, color: '#556B2F' },
+      { id: 'sb-black', label: 'Obsidian', stock: 7, color: '#141414' }
+    ],
+    specs: { weight: '0.3 kg', dimensions: '25 x 15 x 8 cm', material: 'Waxed Canvas & Hide' }
+  },
+  {
+    id: 16, name: 'Mini Bucket Bag', category: 'bags', price: 5200, featured: false, tag: 'NEW',
+    image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85',
+    description: 'Drawstring single-panel bucket silhouette with hand-painted edges.',
+    variants: [
+      { id: 'mb-tan', label: 'Saddle Tan', stock: 6, color: '#B68A5A' },
+      { id: 'mb-oxblood', label: 'Oxblood', stock: 3, color: '#4A151B' }
+    ],
+    specs: { weight: '0.45 kg', dimensions: '22 x 24 x 14 cm', material: 'Supple Calfskin' }
+  },
+  {
+    id: 17, name: 'Messenger Satchel', category: 'bags', price: 7600, featured: false, tag: '',
+    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
+    description: 'Classic flap-over courier satchel with twin solid brass buckles.',
+    variants: [
+      { id: 'ms-cognac', label: 'Cognac', stock: 5, color: '#8F532E' },
+      { id: 'ms-black', label: 'Obsidian', stock: 4, color: '#141414' }
+    ],
+    specs: { weight: '0.95 kg', dimensions: '38 x 28 x 11 cm', material: 'Full-Grain Cowhide' }
+  },
+
+  // SMALL GOODS (5)
+  {
+    id: 6, name: 'Card Wallet', category: 'small-goods', price: 650, featured: false, tag: 'ICON',
+    image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
+    description: '3 slots. Holds 6 cards and folded notes. 4mm slim profile.',
+    variants: [
+      { id: 'cw-tan', label: 'Saddle Tan', stock: 30, color: '#C19A6B' },
+      { id: 'cw-black', label: 'Obsidian', stock: 25, color: '#141414' }
+    ],
+    specs: { weight: '25 g', dimensions: '10 x 7 cm', material: 'Veg-Tan Leather' }
+  },
+  {
+    id: 18, name: 'Bifold Billfold', category: 'small-goods', price: 1850, featured: false, tag: '',
+    image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
+    description: '6 card slots and full-length INR currency divider. Hand-burnished.',
+    variants: [
+      { id: 'bb-espresso', label: 'Espresso', stock: 16, color: '#3B281E' },
+      { id: 'bb-black', label: 'Obsidian', stock: 19, color: '#141414' }
+    ],
+    specs: { weight: '55 g', dimensions: '11.5 x 9 cm', material: 'Full-Grain Cowhide' }
+  },
+  {
+    id: 9, name: 'Passport Cover', category: 'small-goods', price: 900, featured: true, tag: '',
+    image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85',
+    description: 'Fits standard passport with two boarding-pass slip pockets.',
+    variants: [
+      { id: 'pc-tan', label: 'Saddle Tan', stock: 18, color: '#C19A6B' },
+      { id: 'pc-navy', label: 'Midnight Navy', stock: 0, color: '#14213D' }
+    ],
+    specs: { weight: '55 g', dimensions: '14 x 10 cm', material: 'Veg-Tan Leather' }
+  },
+  {
+    id: 4, name: 'Key Organizer', category: 'small-goods', price: 850, featured: false, tag: '',
+    image: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=85',
+    description: 'Holds up to 4 keys silently on a machined brass Chicago screw.',
+    variants: [
+      { id: 'ko-black', label: 'Obsidian', stock: 20, color: '#141414' },
+      { id: 'ko-tan', label: 'Saddle Tan', stock: 0, color: '#C19A6B' }
+    ],
+    specs: { weight: '45 g', dimensions: '11 x 6 cm', material: 'Full-Grain Cowhide' }
+  },
+  {
+    id: 19, name: 'Coin & Zip Pouch', category: 'small-goods', price: 1400, featured: false, tag: 'NEW',
+    image: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=85',
+    description: 'Compact zippered everyday pouch for coins, AirPods, and cards.',
+    variants: [
+      { id: 'cz-oxblood', label: 'Oxblood', stock: 14, color: '#4A151B' },
+      { id: 'cz-black', label: 'Obsidian', stock: 12, color: '#141414' }
+    ],
+    specs: { weight: '60 g', dimensions: '12 x 8.5 cm', material: 'Supple Calfskin' }
+  },
+
+  // DESK & TECH (5)
+  {
+    id: 5, name: 'Laptop Folio', category: 'desk-tech', price: 3200, featured: true, tag: 'ICON',
+    image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
+    description: 'Fits 13 to 15 inch laptops. Soft merino wool felt interior.',
+    variants: [
+      { id: 'lf-grey', label: 'Slate Grey', stock: 6, color: '#6E7073' },
+      { id: 'lf-black', label: 'Obsidian', stock: 9, color: '#141414' }
+    ],
+    specs: { weight: '0.4 kg', dimensions: '38 x 27 cm', material: 'Pull-Up Leather' }
+  },
+  {
+    id: 3, name: 'Document Sleeve', category: 'desk-tech', price: 1200, featured: false, tag: '',
+    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
+    description: 'A4 architectural portfolio. Single fold holds up to 30 sheets.',
+    variants: [
+      { id: 'ds-tan', label: 'Saddle Tan', stock: 15, color: '#C19A6B' }
+    ],
+    specs: { weight: '120 g', dimensions: '32 x 23 cm', material: 'Chrome-Tan Leather' }
+  },
+  {
+    id: 8, name: 'Tech Pouch', category: 'desk-tech', price: 1500, featured: true, tag: '',
+    image: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=85',
+    description: 'Structured organizer for cables, GaN chargers, and SSDs.',
+    variants: [
+      { id: 'tp-black', label: 'Obsidian', stock: 12, color: '#141414' }
+    ],
+    specs: { weight: '90 g', dimensions: '22 x 14 x 6 cm', material: 'Full-Grain Cowhide' }
+  },
+  {
+    id: 10, name: 'Desk Mat', category: 'desk-tech', price: 2200, featured: false, tag: 'LIMITED',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85',
+    description: '80 x 40 cm, 3mm thick full-grain leather writing & workspace mat.',
+    variants: [
+      { id: 'dm-natural', label: 'Natural', stock: 7, color: '#E6D5B8' },
+      { id: 'dm-black', label: 'Obsidian', stock: 10, color: '#141414' }
+    ],
+    specs: { weight: '0.8 kg', dimensions: '80 x 40 cm', material: '3mm Veg-Tan Hide' }
+  },
+  {
+    id: 20, name: 'Valet Catchall Tray', category: 'desk-tech', price: 1650, featured: false, tag: 'NEW',
+    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
+    description: 'Pinched-corner brass-riveted leather tray for watches and keys.',
+    variants: [
+      { id: 'vt-tan', label: 'Saddle Tan', stock: 14, color: '#B68A5A' },
+      { id: 'vt-espresso', label: 'Espresso', stock: 9, color: '#3B281E' }
+    ],
+    specs: { weight: '140 g', dimensions: '18 x 18 x 3 cm', material: 'Veg-Tan Cowhide' }
+  }
+];
+
+// --- State ---
+let state = {
+  activeCategory: 'all',
+  sortBy: 'featured',
+  searchQuery: '',
+  cart: [],
+  wishlist: []
+};
+
+let lastFocusedElement = null;
+let useMemoryStorage = false;
+let toastTimer = null;
+
+// --- Navbar Scroll Behavior ---
+function updateHeaderOnScroll() {
+  const header = document.getElementById('site-header');
+  const searchOpen = !document.getElementById('header-search-bar').classList.contains('hidden');
+  if (window.scrollY > 40 || searchOpen) {
+    header.classList.remove('nav-transparent');
+    header.classList.add('nav-solid');
+  } else {
+    header.classList.remove('nav-solid');
+    header.classList.add('nav-transparent');
+  }
+}
+window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+
+function toggleSearchDrawer() {
+  const bar = document.getElementById('header-search-bar');
+  bar.classList.toggle('hidden');
+  updateHeaderOnScroll();
+  if (!bar.classList.contains('hidden')) {
+    document.getElementById('global-search').focus();
+  }
+}
+
+function quickSearchTerm(term) {
+  document.getElementById('global-search').value = term;
+  document.getElementById('catalog-search').value = term;
+  state.searchQuery = term;
+  state.activeCategory = 'all';
+  updateCategoryTabsUI('all');
+  renderProducts();
+  toggleSearchDrawer();
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+}
+
+// --- Toast ---
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.remove('opacity-0');
+  toast.classList.add('opacity-100');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('opacity-100');
+    toast.classList.add('opacity-0');
+  }, 2800);
+}
+
+// --- Storage ---
+function loadStorage() {
+  try {
+    const savedCart = localStorage.getItem('kuro_cart_v2');
+    if (savedCart) state.cart = JSON.parse(savedCart);
+    const savedWish = localStorage.getItem('kuro_wishlist_v2');
+    if (savedWish) state.wishlist = JSON.parse(savedWish);
+  } catch (e) {
+    useMemoryStorage = true;
+  }
+}
+
+function saveStorage() {
+  if (useMemoryStorage) return;
+  try {
+    localStorage.setItem('kuro_cart_v2', JSON.stringify(state.cart));
+    localStorage.setItem('kuro_wishlist_v2', JSON.stringify(state.wishlist));
+  } catch (e) {
+    useMemoryStorage = true;
+  }
+}
+
+// --- Helpers ---
+function formatPrice(amount) {
+  return formatter.format(amount);
+}
+
+function getFallbackUrl(name) {
+  return `https://placehold.co/800x1060/EFEFEF/444444?text=${encodeURIComponent(name)}`;
+}
+
+function getFilteredProducts() {
+  let filtered = [...products];
+  if (state.activeCategory !== 'all') {
+    filtered = filtered.filter(p => p.category === state.activeCategory);
+  }
+  if (state.searchQuery.trim()) {
+    const q = state.searchQuery.toLowerCase().trim();
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      p.specs.material.toLowerCase().includes(q)
+    );
+  }
+  switch (state.sortBy) {
+    case 'price-asc': filtered.sort((a, b) => a.price - b.price); break;
+    case 'price-desc': filtered.sort((a, b) => b.price - a.price); break;
+    case 'name-asc': filtered.sort((a, b) => a.name.localeCompare(b.name)); break;
+    case 'featured': filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)); break;
+  }
+  return filtered;
+}
+
+function getCartTotal() {
+  return state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+}
+
+function getCartCount() {
+  return state.cart.reduce((sum, item) => sum + item.qty, 0);
+}
+
+// --- Reusable Luxury Product Card Renderer ---
+function createProductCardHTML(p) {
+  const isSaved = state.wishlist.includes(p.id);
+  return `
+    <article class="group flex flex-col">
+      <div class="aspect-[3/4] w-full mb-4 overflow-hidden relative bg-white border border-lux-border/60">
+        <img
+          src="${p.image}"
+          alt="${p.name} - ${p.description}"
+          class="lux-zoom w-full h-full object-cover cursor-pointer"
+          loading="lazy"
+          onclick="openQuickView(${p.id})"
+          onerror="this.onerror=null;this.src='${getFallbackUrl(p.name)}';"
+        >
+        ${p.tag ? `<span class="absolute top-3 left-3 bg-white/95 text-lux-ink text-[9px] uppercase tracking-[0.22em] px-2.5 py-1 font-medium">${p.tag}</span>` : ''}
+        <button onclick="toggleWishlist(${p.id})"
+          class="absolute top-2.5 right-2.5 w-9 h-9 bg-white/90 hover:bg-white flex items-center justify-center transition-colors"
+          aria-label="${isSaved ? 'Remove from wishlist' : 'Save to wishlist'}">
+          <svg class="w-4 h-4 ${isSaved ? 'fill-lux-dark text-lux-dark' : 'fill-none text-lux-ink'}" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </button>
+        <button onclick="openQuickView(${p.id})"
+          class="absolute bottom-0 inset-x-0 h-11 bg-white/95 text-lux-ink text-[10px] uppercase tracking-[0.24em] font-medium opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 border-t border-lux-border min-h-[44px]"
+          aria-label="Quick view ${p.name}">
+          Quick View
+        </button>
+      </div>
+
+      <div class="flex flex-col flex-1 text-left">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-editorial text-lg sm:text-xl text-lux-ink leading-snug cursor-pointer hover:underline underline-offset-4" onclick="openQuickView(${p.id})">${p.name}</h3>
+          <p class="text-xs sm:text-sm font-medium text-lux-ink shrink-0 pt-0.5">${formatPrice(p.price)}</p>
+        </div>
+        <p class="text-xs text-lux-muted mt-1 mb-3 line-clamp-1">${p.description}</p>
+        <div class="flex items-center gap-2 mt-auto pt-2.5 border-t border-lux-border/80">
+          ${p.variants.map(v => `
+            <span class="swatch ${v.stock === 0 ? 'opacity-25' : ''}" style="background-color: ${v.color}" title="${v.label}${v.stock === 0 ? ' (Sold out)' : ''}"></span>
+          `).join('')}
+          <span class="text-[10px] uppercase tracking-[0.14em] text-lux-muted ml-1">${p.specs.material.split(' ')[0]}</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+// --- Render Campaign Rows & Main Catalog ---
+function renderCampaignChapters() {
+  const travelIds = [1, 11, 12, 9];
+  const commuteIds = [2, 15, 5, 8];
+
+  const travelGrid = document.getElementById('chapter-travel-grid');
+  const commuteGrid = document.getElementById('chapter-commute-grid');
+
+  travelGrid.innerHTML = travelIds
+    .map(id => products.find(p => p.id === id))
+    .filter(Boolean)
+    .map(createProductCardHTML)
+    .join('');
+
+  commuteGrid.innerHTML = commuteIds
+    .map(id => products.find(p => p.id === id))
+    .filter(Boolean)
+    .map(createProductCardHTML)
+    .join('');
+}
+
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  const emptyState = document.getElementById('empty-state');
+  const countLabel = document.getElementById('catalog-count');
+  const filtered = getFilteredProducts();
+
+  countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'Creation' : 'Creations'}`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+
+  emptyState.classList.add('hidden');
+  grid.innerHTML = filtered.map(createProductCardHTML).join('');
+}
+
+function refreshAllProductViews() {
+  renderCampaignChapters();
+  renderProducts();
+  renderWishlistUI();
+}
+
+// --- Wishlist Logic ---
+function toggleWishlist(productId) {
+  const idx = state.wishlist.indexOf(productId);
+  const product = products.find(p => p.id === productId);
+  if (idx > -1) {
+    state.wishlist.splice(idx, 1);
+    showToast(`Removed ${product.name} from wishlist`);
+  } else {
+    state.wishlist.push(productId);
+    showToast(`Saved ${product.name} to wishlist`);
+  }
+  saveStorage();
+  refreshAllProductViews();
+}
+
+function renderWishlistUI() {
+  const badge = document.getElementById('wishlist-count');
+  const container = document.getElementById('wishlist-items');
+
+  if (state.wishlist.length > 0) {
+    badge.textContent = state.wishlist.length;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+
+  if (state.wishlist.length === 0) {
+    container.innerHTML = `
+      <div class="flex flex-col items-center justify-center h-full text-center py-16">
+        <p class="font-editorial text-2xl text-lux-ink mb-2">Your wishlist is empty</p>
+        <p class="text-xs text-lux-muted mb-6">Tap the heart on any creation to save it here.</p>
+        <button onclick="closeWishlist()" class="text-[11px] uppercase tracking-[0.22em] border-b border-lux-ink pb-1 min-h-[44px]">
+          Explore Collection
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = state.wishlist.map(id => {
+    const p = products.find(item => item.id === id);
+    if (!p) return '';
+    const firstAvail = p.variants.find(v => v.stock > 0);
+    return `
+      <div class="flex gap-4 pb-6 border-b border-lux-border last:border-0">
+        <div class="w-20 h-24 shrink-0 overflow-hidden bg-lux-soft">
+          <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${getFallbackUrl(p.name)}';">
+        </div>
+        <div class="flex-1 min-w-0">
+          <h4 class="font-editorial text-lg text-lux-ink truncate">${p.name}</h4>
+          <p class="text-xs font-medium mt-1">${formatPrice(p.price)}</p>
+          <div class="flex items-center gap-3 mt-3">
+            ${firstAvail ? `
+              <button onclick="moveWishlistToBag(${p.id}, '${firstAvail.id}')" class="text-[10px] uppercase tracking-[0.2em] bg-lux-dark text-white px-3.5 py-2 hover:bg-neutral-800">
+                Move to Bag
+              </button>
+            ` : `<span class="text-[10px] uppercase tracking-[0.18em] text-lux-muted">Sold Out</span>`}
+            <button onclick="toggleWishlist(${p.id})" class="text-[10px] uppercase tracking-[0.18em] text-lux-muted hover:text-lux-ink">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function moveWishlistToBag(productId, variantId) {
+  closeWishlist();
+  addToCart(productId, variantId, 1, '');
+}
+
+// --- Cart UI ---
+function renderCartUI() {
+  const countEl = document.getElementById('cart-count');
+  const itemsEl = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+  const subtotalEl = document.getElementById('cart-subtotal');
+  const shippingMsg = document.getElementById('shipping-msg');
+  const shippingBar = document.getElementById('shipping-bar');
+
+  const count = getCartCount();
+  const total = getCartTotal();
+
+  if (count > 0) {
+    countEl.textContent = count;
+    countEl.classList.remove('hidden');
+  } else {
+    countEl.classList.add('hidden');
+  }
+
+  const freeShipThreshold = 999;
+  const progress = Math.min((total / freeShipThreshold) * 100, 100);
+  shippingBar.style.width = `${progress}%`;
+
+  if (total >= freeShipThreshold) {
+    shippingMsg.textContent = 'Complimentary shipping across India unlocked.';
+  } else {
+    shippingMsg.textContent = `Add ${formatPrice(freeShipThreshold - total)} more for complimentary shipping.`;
+  }
+
+  if (state.cart.length === 0) {
+    footerEl.classList.add('hidden');
+    itemsEl.innerHTML = `
+      <div class="flex flex-col items-center justify-center h-full text-center py-16">
+        <p class="font-editorial text-2xl text-lux-ink mb-2">Your bag is empty</p>
+        <p class="text-xs text-lux-muted mb-6">Explore our single-hide leather pieces.</p>
+        <button onclick="closeCart()" class="text-[11px] uppercase tracking-[0.22em] border-b border-lux-ink pb-1 min-h-[44px]">
+          Continue Exploring
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  footerEl.classList.remove('hidden');
+  subtotalEl.textContent = formatPrice(total);
+
+  itemsEl.innerHTML = state.cart.map(item => {
+    const product = products.find(p => p.id === item.productId);
+    return `
+      <div class="flex gap-4 pb-6 border-b border-lux-border last:border-0">
+        <div class="w-20 h-24 shrink-0 overflow-hidden bg-lux-soft">
+          <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${getFallbackUrl(product.name)}';">
+        </div>
+        <div class="flex-1 min-w-0">
+          <h4 class="font-editorial text-lg text-lux-ink truncate">${product.name}</h4>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-lux-muted mt-0.5">${item.variantLabel}</p>
+          ${item.monogram ? `<p class="text-[10px] uppercase tracking-[0.2em] text-lux-brass mt-1 font-medium">Monogram: ${item.monogram}</p>` : ''}
+          <p class="text-xs font-medium mt-1.5">${formatPrice(item.price)}</p>
+
+          <div class="flex items-center justify-between mt-3">
+            <div class="flex items-center border border-lux-border">
+              <button onclick="updateQty('${item.cartId}', -1)" class="w-8 h-8 flex items-center justify-center text-lux-muted hover:text-lux-ink" aria-label="Decrease quantity">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M5 12h14"/></svg>
+              </button>
+              <span class="w-8 text-center text-xs font-medium">${item.qty}</span>
+              <button onclick="updateQty('${item.cartId}', 1)" class="w-8 h-8 flex items-center justify-center text-lux-muted hover:text-lux-ink" aria-label="Increase quantity">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+            <button onclick="removeFromCart('${item.cartId}')" class="text-[10px] uppercase tracking-[0.18em] text-lux-muted hover:text-lux-ink min-h-[36px] px-2">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// --- Filters & Search ---
+function updateCategoryTabsUI(cat) {
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    const isActive = btn.dataset.cat === cat;
+    btn.setAttribute('aria-selected', isActive);
+    if (isActive) {
+      btn.classList.add('text-lux-ink', 'border-lux-ink');
+      btn.classList.remove('text-lux-muted', 'border-transparent');
+    } else {
+      btn.classList.remove('text-lux-ink', 'border-lux-ink');
+      btn.classList.add('text-lux-muted', 'border-transparent');
+    }
+  });
+}
+
+function filterCategory(cat) {
+  state.activeCategory = cat;
+  updateCategoryTabsUI(cat);
+  renderProducts();
+}
+
+function filterByNav(cat) {
+  filterCategory(cat);
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+}
+
+function handleSort(val) {
+  state.sortBy = val;
+  renderProducts();
+}
+
+let searchTimeout;
+function handleSearch(val, scrollOnEnter = false) {
+  clearTimeout(searchTimeout);
+  document.getElementById('global-search').value = val;
+  document.getElementById('catalog-search').value = val;
+
+  searchTimeout = setTimeout(() => {
+    state.searchQuery = val;
+    renderProducts();
+    if (scrollOnEnter && val.trim().length > 2) {
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+  }, 200);
+}
+
+function resetFilters() {
+  state.activeCategory = 'all';
+  state.searchQuery = '';
+  state.sortBy = 'featured';
+  document.getElementById('global-search').value = '';
+  document.getElementById('catalog-search').value = '';
+  document.getElementById('sort-select').value = 'featured';
+  filterCategory('all');
+}
+
+// --- Cart Logic ---
+function addToCart(productId, variantId, qty = 1, monogram = '') {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  const variant = product.variants.find(v => v.id === variantId);
+  if (!variant || variant.stock === 0) return;
+
+  const cleanMono = monogram.trim().toUpperCase().slice(0, 3);
+  const cartId = `${productId}-${variantId}-${cleanMono}`;
+  const existing = state.cart.find(i => i.cartId === cartId);
+
+  if (existing) {
+    const newQty = existing.qty + qty;
+    if (newQty > variant.stock) {
+      showToast(`Only ${variant.stock} available in ${variant.label}`);
+      return;
+    }
+    existing.qty = newQty;
+  } else {
+    state.cart.push({
+      cartId,
+      productId,
+      variantId,
+      variantLabel: variant.label,
+      monogram: cleanMono,
+      price: product.price,
+      qty
+    });
+  }
+
+  saveStorage();
+  renderCartUI();
+  showToast(`Added ${product.name} to bag`);
+  openCart();
+}
+
+function updateQty(cartId, delta) {
+  const item = state.cart.find(i => i.cartId === cartId);
+  if (!item) return;
+  const product = products.find(p => p.id === item.productId);
+  const variant = product.variants.find(v => v.id === item.variantId);
+  const newQty = item.qty + delta;
+
+  if (newQty <= 0) {
+    removeFromCart(cartId);
+    return;
+  }
+  if (newQty > variant.stock) {
+    showToast(`Only ${variant.stock} available`);
+    return;
+  }
+
+  item.qty = newQty;
+  saveStorage();
+  renderCartUI();
+}
+
+function removeFromCart(cartId) {
+  state.cart = state.cart.filter(i => i.cartId !== cartId);
+  saveStorage();
+  renderCartUI();
+}
+
+function clearCart() {
+  state.cart = [];
+  saveStorage();
+  renderCartUI();
+}
+
+function buyNow(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  const availableVariant = product.variants.find(v => v.stock > 0);
+  if (!availableVariant) {
+    showToast('This piece is currently sold out');
+    return;
+  }
+  state.cart = [{
+    cartId: `${productId}-${availableVariant.id}-`,
+    productId,
+    variantId: availableVariant.id,
+    variantLabel: availableVariant.label,
+    monogram: '',
+    price: product.price,
+    qty: 1
+  }];
+  saveStorage();
+  renderCartUI();
+  openCheckout();
+}
+
+// --- Quick View with Live Monogram Preview ---
+function openQuickView(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+
+  lastFocusedElement = document.activeElement;
+  const overlay = document.getElementById('quickview-overlay');
+  const content = document.getElementById('quickview-content');
+  const firstAvailable = product.variants.find(v => v.stock > 0);
+  window._qvSelectedVariant = firstAvailable ? firstAvailable.id : null;
+
+  content.innerHTML = `
+    <div class="aspect-[3/4] w-full mb-6 overflow-hidden bg-lux-soft">
+      <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${getFallbackUrl(product.name)}';">
+    </div>
+    <p class="text-[10px] uppercase tracking-[0.25em] text-lux-muted mb-1">${product.category.replace('-', ' ')}</p>
+    <h3 class="font-editorial text-3xl text-lux-ink mb-2">${product.name}</h3>
+    <p class="text-xs text-lux-muted leading-relaxed mb-4">${product.description}</p>
+    <p class="font-editorial text-2xl text-lux-ink mb-6">${formatPrice(product.price)}</p>
+
+    <!-- Variant Selector -->
+    <div class="mb-6">
+      <p class="text-[10px] uppercase tracking-[0.2em] text-lux-muted mb-3">Select Hide Finish</p>
+      <div class="flex flex-wrap gap-2" id="qv-variants">
+        ${product.variants.map(v => `
+          <button onclick="selectQVVariant(this, '${v.id}', ${v.stock})"
+            class="qv-var-btn h-10 px-4 text-xs border min-h-[44px] flex items-center gap-2
+            ${v.stock === 0 ? 'border-lux-border text-lux-muted opacity-45 cursor-not-allowed line-through' : 'border-lux-border text-lux-ink hover:border-lux-dark'}
+            ${firstAvailable && v.id === firstAvailable.id ? 'border-lux-dark bg-lux-soft' : ''}"
+            ${v.stock === 0 ? 'disabled' : ''}>
+            <span class="swatch" style="background-color: ${v.color}"></span>
+            ${v.label}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Complimentary Hot-Stamp Monogramming -->
+    <div class="mb-6 p-4 bg-lux-soft border border-lux-border">
+      <div class="flex items-center justify-between mb-2">
+        <label for="qv-monogram" class="text-[10px] uppercase tracking-[0.2em] text-lux-ink font-medium">Complimentary Monogram</label>
+        <span class="text-[10px] text-lux-muted">Up to 3 initials</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <input type="text" id="qv-monogram" maxlength="3" placeholder="e.g. V.M"
+          oninput="updateMonogramPreview(this.value)"
+          class="flex-1 h-10 px-3 text-xs uppercase tracking-[0.25em] bg-white border border-lux-border focus:border-lux-dark focus:outline-none">
+        <div id="monogram-badge" class="h-10 px-4 bg-[#2C2017] text-[#D4B483] font-editorial text-sm tracking-[0.28em] flex items-center justify-center min-w-[78px] border border-[#1E150F] shadow-inner select-none">
+          KURO
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs -->
+    <div class="grid grid-cols-3 gap-4 text-xs border-t border-lux-border pt-5 mb-7">
+      <div><span class="text-[10px] uppercase tracking-[0.15em] text-lux-muted block mb-1">Weight</span><span class="font-medium">${product.specs.weight}</span></div>
+      <div><span class="text-[10px] uppercase tracking-[0.15em] text-lux-muted block mb-1">Size</span><span class="font-medium">${product.specs.dimensions}</span></div>
+      <div><span class="text-[10px] uppercase tracking-[0.15em] text-lux-muted block mb-1">Hide</span><span class="font-medium">${product.specs.material.split(' ').slice(0, 2).join(' ')}</span></div>
+    </div>
+
+    <button id="qv-add-btn" onclick="handleQVAdd(${product.id})"
+      class="w-full h-12 bg-lux-dark text-white text-[11px] uppercase tracking-[0.25em] font-medium hover:bg-neutral-800 transition-colors min-h-[48px] disabled:opacity-40 disabled:cursor-not-allowed"
+      ${!firstAvailable ? 'disabled' : ''}>
+      ${firstAvailable ? 'Add to Shopping Bag' : 'Sold Out'}
+    </button>
+  `;
+
+  overlay.classList.remove('hidden');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  requestAnimationFrame(() => {
+    overlay.querySelector('.drawer-overlay').classList.remove('opacity-0');
+    overlay.querySelector('.drawer-panel').classList.remove('translate-x-full');
+    document.getElementById('qv-close-btn').focus();
+  });
+}
+
+function updateMonogramPreview(val) {
+  const badge = document.getElementById('monogram-badge');
+  const clean = val.trim().toUpperCase().slice(0, 3);
+  badge.textContent = clean || 'KURO';
+}
+
+function selectQVVariant(btn, variantId, stock) {
+  if (stock === 0) return;
+  document.querySelectorAll('.qv-var-btn').forEach(b => {
+    b.classList.remove('border-lux-dark', 'bg-lux-soft');
+    b.classList.add('border-lux-border');
+  });
+  btn.classList.add('border-lux-dark', 'bg-lux-soft');
+  btn.classList.remove('border-lux-border');
+  window._qvSelectedVariant = variantId;
+}
+
+function handleQVAdd(productId) {
+  if (!window._qvSelectedVariant) return;
+  const monoInput = document.getElementById('qv-monogram');
+  const mono = monoInput ? monoInput.value : '';
+  addToCart(productId, window._qvSelectedVariant, 1, mono);
+  closeQuickView();
+}
+
+function closeQuickView() {
+  const overlay = document.getElementById('quickview-overlay');
+  overlay.querySelector('.drawer-overlay').classList.add('opacity-0');
+  overlay.querySelector('.drawer-panel').classList.add('translate-x-full');
+  overlay.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }, 320);
+}
+
+// --- Drawer Helpers (Menu, Wishlist, Cart) ---
+function openMenuDrawer() {
+  lastFocusedElement = document.activeElement;
+  const overlay = document.getElementById('menu-overlay');
+  overlay.classList.remove('hidden');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => {
+    overlay.querySelector('.drawer-overlay').classList.remove('opacity-0');
+    overlay.querySelector('.drawer-panel').classList.remove('-translate-x-full');
+    document.getElementById('menu-close-btn').focus();
+  });
+}
+
+function closeMenuDrawer() {
+  const overlay = document.getElementById('menu-overlay');
+  overlay.querySelector('.drawer-overlay').classList.add('opacity-0');
+  overlay.querySelector('.drawer-panel').classList.add('-translate-x-full');
+  overlay.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  }, 320);
+}
+
+function openWishlist() {
+  lastFocusedElement = document.activeElement;
+  const overlay = document.getElementById('wishlist-overlay');
+  overlay.classList.remove('hidden');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  renderWishlistUI();
+  requestAnimationFrame(() => {
+    overlay.querySelector('.drawer-overlay').classList.remove('opacity-0');
+    overlay.querySelector('.drawer-panel').classList.remove('translate-x-full');
+    document.getElementById('wishlist-close-btn').focus();
+  });
+}
+
+function closeWishlist() {
+  const overlay = document.getElementById('wishlist-overlay');
+  overlay.querySelector('.drawer-overlay').classList.add('opacity-0');
+  overlay.querySelector('.drawer-panel').classList.add('translate-x-full');
+  overlay.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  }, 320);
+}
+
+function openCart() {
+  lastFocusedElement = document.activeElement;
+  const overlay = document.getElementById('cart-overlay');
+  overlay.classList.remove('hidden');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  renderCartUI();
+  requestAnimationFrame(() => {
+    overlay.querySelector('.drawer-overlay').classList.remove('opacity-0');
+    overlay.querySelector('.drawer-panel').classList.remove('translate-x-full');
+    document.getElementById('cart-close-btn').focus();
+  });
+}
+
+function closeCart() {
+  const overlay = document.getElementById('cart-overlay');
+  overlay.querySelector('.drawer-overlay').classList.add('opacity-0');
+  overlay.querySelector('.drawer-panel').classList.add('translate-x-full');
+  overlay.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  }, 320);
+}
+
+// --- Checkout Modal ---
+function openCheckout() {
+  if (state.cart.length === 0) return;
+  closeCart();
+  setTimeout(() => {
+    const overlay = document.getElementById('checkout-overlay');
+    const form = document.getElementById('checkout-form');
+    const success = document.getElementById('checkout-success');
+    form.classList.remove('hidden');
+    success.classList.add('hidden');
+    form.reset();
+    document.getElementById('checkout-total').textContent = formatPrice(getCartTotal());
+
+    overlay.classList.remove('hidden');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      overlay.querySelector('.drawer-overlay').classList.remove('opacity-0');
+      const panel = overlay.querySelector('.drawer-panel');
+      panel.classList.remove('scale-95', 'opacity-0');
+      panel.classList.add('scale-100', 'opacity-100');
+      document.getElementById('co-name').focus();
+    });
+  }, 340);
+}
+
+function closeCheckout() {
+  const overlay = document.getElementById('checkout-overlay');
+  overlay.querySelector('.drawer-overlay').classList.add('opacity-0');
+  const panel = overlay.querySelector('.drawer-panel');
+  panel.classList.add('scale-95', 'opacity-0');
+  panel.classList.remove('scale-100', 'opacity-100');
+  overlay.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  }, 300);
+}
+
+function handleCheckoutSubmit(e) {
+  e.preventDefault();
+  const mobile = document.getElementById('co-mobile').value;
+  const pin = document.getElementById('co-pin').value;
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    showToast('Enter a valid 10-digit mobile number');
+    return;
+  }
+  if (!/^[0-9]{6}$/.test(pin)) {
+    showToast('Enter a valid 6-digit PIN code');
+    return;
+  }
+  e.target.classList.add('hidden');
+  document.getElementById('checkout-success').classList.remove('hidden');
+}
+
+// --- Newsletter ---
+function handleNewsletter(e) {
+  e.preventDefault();
+  showToast('Subscribed to KURO Private Dispatch');
+  e.target.reset();
+}
+
+// --- Escape Key ---
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (!document.getElementById('checkout-overlay').classList.contains('hidden')) closeCheckout();
+    else if (!document.getElementById('cart-overlay').classList.contains('hidden')) closeCart();
+    else if (!document.getElementById('wishlist-overlay').classList.contains('hidden')) closeWishlist();
+    else if (!document.getElementById('quickview-overlay').classList.contains('hidden')) closeQuickView();
+    else if (!document.getElementById('menu-overlay').classList.contains('hidden')) closeMenuDrawer();
+  }
+});
+
+// --- Init ---
+loadStorage();
+refreshAllProductViews();
+renderCartUI();
+updateHeaderOnScroll();
+</script>
+</body>
+</html>
