@@ -1,0 +1,174 @@
+/* ==========================================================================
+   KURO — stylesheet
+   Tailwind (via CDN) supplies the layout utilities. This file holds the custom
+   rules: base, header, drawers & modals, product cards and motion.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* Fixed announcement bar + header are ~7rem tall. This keeps #anchors and
+     scrollIntoView() from landing underneath them. */
+  scroll-padding-top: 7.5rem;
+  /* Reserve the scrollbar's width so the page doesn't shift sideways when a
+     drawer locks scrolling. */
+  scrollbar-gutter: stable;
+}
+html.scroll-locked body { overflow: hidden; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #FFFFFF;
+  color: #111111;
+  margin: 0;
+  overflow-x: hidden;
+}
+h1, h2, h3, .font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+:focus-visible {
+  outline: 1px solid #111111;
+  outline-offset: 2px;
+}
+/* The default dark outline vanishes on dark surfaces */
+#site-header.nav-transparent :focus-visible,
+footer :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.swatch {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #D4D4D4;
+  display: inline-block;
+}
+
+/* ---------- Navbar: transparent to white ---------- */
+#site-header {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+#site-header.nav-transparent {
+  background-color: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+#site-header.nav-transparent:hover,
+#site-header.nav-solid {
+  background-color: #FFFFFF;
+  color: #111111;
+  border-color: #E5E5E5;
+}
+#site-header.nav-transparent .nav-badge {
+  background-color: #FFFFFF;
+  color: #111111;
+}
+#site-header.nav-transparent:hover .nav-badge,
+#site-header.nav-solid .nav-badge {
+  background-color: #111111;
+  color: #FFFFFF;
+}
+
+/* ---------- Drawers & modals ---------- */
+/* Stop the page scrolling behind a drawer when its own list hits the end */
+.drawer-panel .overflow-y-auto { overscroll-behavior: contain; }
+
+/* ---------- Toast ---------- */
+#toast {
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#toast.opacity-100 { transform: none; }
+/* While a drawer or modal is open, lift the toast clear of its buttons
+   (bottom-right used to sit on top of "Proceed to Checkout"). */
+html.scroll-locked #toast { bottom: auto; right: auto; top: 1.25rem; left: 1.25rem; }
+@media (max-width: 639px) {
+  html.scroll-locked #toast { top: 4.75rem; left: 1rem; right: 1rem; max-width: none; text-align: center; }
+}
+
+/* ---------- Product cards ---------- */
+/* Images fade in once loaded (the class is added by script.js) */
+.fade-img { opacity: 0; }
+.fade-img.is-loaded { opacity: 1; }
+
+/* Wishlist heart: state is driven by aria-pressed, updated in place */
+.heart-btn svg { transition: fill 0.2s ease, color 0.2s ease; }
+.heart-btn[aria-pressed="true"] svg { fill: currentColor; color: #111111; }
+
+/* Checkout: flag a field only after the visitor has touched it */
+#checkout-form input:user-invalid { border-color: #B3261E; }
+
+/* ---------- Motion (skipped entirely for reduced-motion users) ---------- */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes heartPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes badgeBump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes searchIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-panel {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+  .drawer-overlay { transition: opacity 0.35s ease; }
+
+  .lux-zoom { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+  .lux-zoom.fade-img {
+    transition: opacity 0.6s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fade-img { transition: opacity 0.6s ease; }
+
+  /* Cards rise in, staggered (--i is set per card by script.js). "backwards" means
+     the animation releases the element afterwards, so hover effects are unaffected. */
+  .card-in {
+    animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  .heart-btn.pop svg { animation: heartPop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .badge-bump { animation: badgeBump 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  #header-search-bar:not(.hidden) { animation: searchIn 0.25s ease both; }
+
+  /* Sections fade up as they scroll into view (class added by script.js) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* Hover zoom only where hover exists, so it doesn't stick after a tap on phones */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .lux-zoom { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drawer-panel, .drawer-overlay, .lux-zoom, #site-header, #toast, .fade-img {
+    transition: none !important;
+  }
+  .card-in, .heart-btn.pop svg, .badge-bump, #header-search-bar { animation: none !important; }
+}
+
+@media print {
+  .reveal, .fade-img { opacity: 1 !important; transform: none !important; }
+}
